@@ -1161,7 +1161,7 @@ html.presenting, html.presenting body, html.voting, html.voting body { overflow:
 </style>
 
 <!-- region:gbar (agent A) -->
-<script>try { var t0 = localStorage.getItem("mcgill-theme"); if (t0 === "light" || t0 === "dark") document.documentElement.dataset.theme = t0; } catch (e) {}</script>
+<script>try { var t0 = localStorage.getItem("mcgill-theme"); if (t0 !== "dark" && t0 !== "auto") t0 = "light"; if (t0 !== "auto") document.documentElement.dataset.theme = t0; } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
 <nav class="gbar" id="gbar" aria-label="Site">
   <div class="gbar-in">
     <a class="wordmark" href="#overview"><b>Secure AI agents</b><span>COMP 317H · CSB/SJU · Guest lecture</span></a>
@@ -1658,7 +1658,7 @@ html[data-theme="light"] .stage .lv-svg g[opacity="0.36"] { opacity: .55; }
         </ol>
       </section>
       <section class="lec-read" id="lec-read">
-<section class="lec-group" id="lec-p0"><header class="lec-gh"><p class="hx-eyebrow">Start</p><h2>Who I am, then before any code</h2><p>Why local AI, Volt-Age, then what we protect and from whom.</p></header>
+<section class="lec-group" id="lec-p0"><header class="lec-gh"><p class="hx-eyebrow">Start</p><h2>Me and the project we will follow</h2><p>Why I care about local AI and Volt-Age, then the doorbell we’ll protect, the seven parts, and who might attack it.</p></header>
 <a class="lec-link" href="#lec-p0" data-present-at="why-path"><span class="lec-link-k">About the speaker</span><b>Why is a computer science person doing building engineering?</b><span class="hx-go">Open the slide <span aria-hidden="true">→</span></span></a>
 <a class="lec-link" href="#lec-p0" data-present-at="why-local"><span class="lec-link-k">About the speaker</span><b>Smart, but local.</b><span class="hx-go">Open the slide <span aria-hidden="true">→</span></span></a>
 <a class="lec-link" href="#lec-p0" data-present-at="local-ai"><span class="lec-link-k">About the speaker</span><b>Do we really need more data centres?</b><span class="hx-go">Open the slide <span aria-hidden="true">→</span></span></a>
@@ -5214,7 +5214,7 @@ html.presenting .gbar .spare-btn { display: none; }
     <nav class="sf-crumbs" aria-label="Breadcrumb"><ol><li><a href="#overview">Home</a></li><li><a href="#overview" aria-current="page">Designing secure AI agents</a></li></ol></nav>
     <div class="sf-cols">
       <details class="sf-col" open><summary>The lecture</summary><ul>
-        <li><a href="#lec-p0">Before any code: the threat model</a></li>
+        <li><a href="#lec-p0">Me and the project we will follow</a></li>
         <li><a href="#lec-p1">Part 1 · App development</a></li>
         <li><a href="#lec-p2">Part 2 · Edge devices</a></li>
         <li><a href="#lec-p3">Part 3 · Web development</a></li>
@@ -8767,7 +8767,7 @@ html[data-theme="dark"] .stage .teaching-svg .vx-badge{fill:#fff}
   (function () {
     var KEY_THEME = "mcgill-theme", htmlEl = document.documentElement;
     var btns = Array.prototype.slice.call(document.querySelectorAll("[data-theme-set]"));
-    function stored() { var v = load(KEY_THEME); return v === "light" || v === "dark" ? v : "auto"; }
+    function stored() { var v = load(KEY_THEME); return v === "light" || v === "dark" || v === "auto" ? v : "light"; }
     function paint(t) {
       if (t === "light" || t === "dark") htmlEl.dataset.theme = t; else htmlEl.removeAttribute("data-theme");
       btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme-set") === t ? "true" : "false"); });
@@ -9366,8 +9366,8 @@ html[data-theme="dark"] .stage .teaching-svg .vx-badge{fill:#fff}
     document.title = "Slides · " + SITE_TITLE;
     root.classList.add("presenting");
     root.classList.toggle("dinner-route", talk === "30");
-    themeBefore = root.getAttribute("data-theme"); // the stage is dark unless the footer's switch says Light
-    if (themeBefore !== "light") root.setAttribute("data-theme", "dark");
+    themeBefore = root.getAttribute("data-theme"); // the slides follow the page: light by default, dark if chosen, the system's on Auto
+    if (themeBefore === null) root.setAttribute("data-theme", window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     setInert(true);
     stage.hidden = false;
     updateVoteOpen();
@@ -11009,7 +11009,7 @@ html[data-theme="dark"] .stage .teaching-svg .vx-badge{fill:#fff}
   };
   // 17 Nov 2026: each page's bar shows its key topics in talk order, with short inviting labels (no All topics menu)
   var pinned = {
-    'overview': [['lec-p0', 'Threat model'], ['lec-p1', 'Part 1 · App'], ['lec-p2', 'Part 2 · Edge'], ['lec-p3', 'Part 3 · Web'], ['lec-p4', 'Part 4 · Data'], ['lec-p5', 'Part 5 · Models'], ['lec-p6', 'Part 6 · ML'], ['lec-p7', 'Part 7 · Agents'], ['lec-p8', 'Close']],
+    'overview': [['lec-p0', 'Start'], ['lec-p1', 'Part 1 · App'], ['lec-p2', 'Part 2 · Edge'], ['lec-p3', 'Part 3 · Web'], ['lec-p4', 'Part 4 · Data'], ['lec-p5', 'Part 5 · Models'], ['lec-p6', 'Part 6 · ML'], ['lec-p7', 'Part 7 · Agents'], ['lec-p8', 'Close']],
     'p-technologies': [['g-siri', 'Siri'], ['g-foundation-models', 'Foundation Models'], ['g-ml-apis', 'Vision & Speech'],
                        ['g-core-ml', 'Core ML'], ['g-core-ai', 'Core AI'], ['g-evals', 'Evaluations']],
     'p-stories': [['g-story-commit', 'Commit'], ['g-story-data', 'Privacy'], ['g-story-app', 'Passage']],
